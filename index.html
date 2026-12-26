@@ -38,13 +38,14 @@ img{display:block;max-width:100%;height:auto}.in{max-width:1080px;margin:auto}.b
 .cut{position:absolute;top:0;bottom:0;left:-2px;width:3px;background:var(--gold);will-change:transform}
 .knob{position:absolute;top:62%;left:-28px;width:56px;height:56px;margin-top:-28px;border-radius:50%;background:var(--gold);color:#2c1410;display:grid;place-items:center;will-change:transform}
 .knob svg{width:28px}.tag{position:absolute;bottom:14px;padding:6px 13px;border-radius:99px;background:#1b0810cc;color:#fff;font-weight:600;font-size:14px;transition:opacity .25s}.tag.a{left:14px}.tag.b{right:14px}
+.shine{position:absolute;inset:0;background:linear-gradient(105deg,#fff0 38%,#fff3d699 50%,#fff0 62%);transform:translateX(-100%);pointer-events:none}.lit .shine{transition:transform 1s ease-out;transform:translateX(100%)}
 .sr{position:absolute;width:1px;height:1px;opacity:0;bottom:0;left:0}.photo:focus-within{outline:3px solid var(--gold);outline-offset:3px}
 @media(min-width:860px){.mark{justify-content:flex-start;margin-bottom:34px}.hero{padding:44px var(--g) 64px}.hero .in{display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:1fr auto 1fr;column-gap:6vw}.hero .txt{grid-row:2;align-self:end;padding:0;text-align:left}.hero .txt p{margin:22px 0 0;font-size:20px}.photo{grid-column:2;grid-row:1/4;margin:0;border-radius:14px}.cta{grid-row:3;padding:30px 0 0;text-align:left}.cta .btn{display:inline-flex}}
 </style>
 <header class="hero" id="hero"><i class="warm" id="warm"></i><div class="in">
 <div class="txt"><div class="mark"><img src="simbolo.webp" width="240" height="189" alt=""><img src="nome.webp" width="560" height="46" alt="Pesturart"></div><h1>Tire a cara de IA das suas fotos.</h1><p>50 comandos prontos para o ChatGPT. Copie, cole e veja a luz mudar.</p></div>
 <div class="photo" id="photo"><img src="real.webp" width="1080" height="1524" alt="Perfume sobre pedra, com luz do sol e sombras de folhas">
-<div class="top" id="top"><div id="topin"><img src="falsa.webp" width="1080" height="1524" alt="O mesmo perfume com brilho artificial e fundo cor-de-rosa" fetchpriority="high"></div></div><i class="cut" id="cut"></i>
+<div class="top" id="top"><div id="topin"><img src="falsa.webp" width="1080" height="1524" alt="O mesmo perfume com brilho artificial e fundo cor-de-rosa" fetchpriority="high"></div></div><i class="cut" id="cut"></i><i class="shine"></i>
 <span class="tag a">Com cara de IA</span><span class="tag b">Sem cara de IA</span>
 <span class="knob" id="knob" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 7l-7 7 7 7M18 7l7 7-7 7"/></svg></span>
 <input class="sr" id="range" type="range" min="0" max="100" value="50" aria-label="Comparar a foto com e sem cara de IA"></div>
@@ -67,20 +68,6 @@ img{display:block;max-width:100%;height:auto}.in{max-width:1080px;margin:auto}.b
 <p>Muitas vezes, o que falta é um pedido claro. <b>É isso que está neste ebook.</b></p></div></section>
 
 <style>
-.eye .lead{margin-top:14px;font-size:18px}.duo{display:grid;gap:18px;margin-top:28px}.duo button{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:700 18px Figtree,system-ui,sans-serif;text-align:left;cursor:pointer}
-.pic{position:relative;display:block;border-radius:14px;overflow:hidden;border:4px solid transparent}.pic img{width:100%}.duo button>span:last-child{display:block;padding:10px 4px 0}
-.pin{position:absolute;width:32px;height:32px;margin:-16px;border-radius:50%;background:var(--gold);color:#2c1410;display:grid;place-items:center;font:700 16px Figtree,system-ui,sans-serif;border:2px solid #2c1410;opacity:0;transform:scale(.3);transition:opacity .3s,transform .3s}
-.done .pin{opacity:1;transform:none}.done .bad .pic{border-color:var(--rose)}.done .good .pic{border-color:#3f7a4a}
-.why{margin-top:26px}.why h3{font-size:30px}.why ol{margin:16px 0 0;padding:0;list-style:none;counter-reset:n}.why li{counter-increment:n;display:flex;gap:14px;padding:13px 0;border-top:1px solid #dcc19c;font-size:18px}.why li::before{content:counter(n);flex:none;width:28px;height:28px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-weight:700;font-size:15px}.why p{margin-top:16px;font-size:18px}.eye .fine{margin-top:18px}
-@media(min-width:860px){.duo{grid-template-columns:1fr 1fr;gap:28px}}
-</style>
-<section class="band cream eye" id="olho"><div class="in"><h2>E você, nota?</h2><p class="lead">Uma destas imagens tem mais cara de IA. Toque nela.</p>
-<div class="duo" id="duo"><button type="button" class="bad"><span class="pic"><img src="olho-a.webp" loading="lazy" decoding="async" width="960" height="624" alt="Cartaz de Natal azul, com muitos brilhos e muito texto"><i class="pin" style="left:35.5%;top:59%">1</i><i class="pin" style="left:94%;top:14%">2</i><i class="pin" style="left:17%;top:72%">3</i></span><span>Imagem A</span></button>
-<button type="button" class="good"><span class="pic"><img src="olho-b.webp" loading="lazy" decoding="async" width="960" height="624" alt="Cartaz de Natal com luz quente e fundo desfocado"></span><span>Imagem B</span></button></div>
-<div class="why" id="why" aria-live="polite" hidden><h3 id="verdict"></h3><ol><li>Erro na escrita: “estta festividade”.</li><li>Brilhos e dourado a mais, por todo o lado.</li><li>Árvore e presentes parecem colados no fundo.</li></ol><p>A imagem B respira: luz quente, fundo desfocado e pouco texto.</p></div>
-<p class="fine">Exemplo só para treinar o olhar. Os comandos deste ebook são para fotos de produtos, não para cartazes.</p></div></section>
-
-<style>
 .demo .in{display:grid;gap:16px}@media(max-width:859px){.demo .in>div:first-child{display:contents}.demo .chips{margin:6px 0 4px!important}.shot{order:1}.chat{order:2;margin-top:8px}.say{order:3;margin-top:4px}.demo .fine{order:4;margin:0}}.demo .lead{margin-top:14px;font-size:18px}.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.chips button{min-height:48px;border:2px solid var(--ink);border-radius:99px;background:none;color:var(--ink);font:700 16px Figtree,system-ui,sans-serif;cursor:pointer;padding:0 4px}.chips [aria-pressed=true]{background:var(--ink);color:var(--cream)}
 .chat{background:var(--ink);color:var(--cream);border-radius:20px 20px 20px 5px;padding:18px 20px;margin-top:14px;min-height:112px;font-size:17px}.chat b{display:block;color:var(--gold);margin-bottom:4px;font-size:15px;overflow-wrap:anywhere}
 .shot{position:relative;aspect-ratio:450/500;max-width:460px;width:100%;margin:auto;border-radius:16px;overflow:hidden;box-shadow:0 14px 22px -10px #4a240c88}.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}.shot .veil,.shot .veil div{position:absolute;inset:0}.shot .veil{overflow:hidden;transform:translateX(-101%)}.shot .veil div{transform:translateX(101%)}.shot .full,.shot .full div{transform:none}.shot .go2,.shot .go2 div{transition:transform 1.2s cubic-bezier(.6,0,.2,1)}
@@ -93,6 +80,23 @@ img{display:block;max-width:100%;height:auto}.in{max-width:1080px;margin:auto}.b
 <div class="chat"><b id="code">/real-overall-natural-light</b><span id="cmd">“…acabamento natural, priorizando luz coerente…”</span></div>
 <p class="say" id="say" aria-live="polite">A luz do sol entra de lado e aquece a parede.</p><p class="fine">Demonstração com as imagens da capa. O resultado varia de foto para foto.</p></div>
 <div class="shot"><img src="real.webp" loading="lazy" decoding="async" width="1080" height="1524" alt="Perfume com luz natural"><div class="veil" id="old"><div><img src="falsa.webp" loading="lazy" decoding="async" width="1080" height="1524" alt=""></div></div><i class="ring" id="ring" style="left:12%;top:26%"></i></div></div></section>
+
+<style>
+.noel{position:relative;overflow:hidden;background:#0a1d4a;padding:clamp(60px,9vw,110px) 0}.glow,.bk{position:absolute;inset:0;will-change:opacity,transform;pointer-events:none}.glow{background:radial-gradient(80% 46% at 50% 46%,#a8692a,#4a2611 62%,#2b150b)}
+.bk i{position:absolute;border-radius:50%;background:radial-gradient(#ffe2a0,#f0b04a88 45%,#f0b04a00 70%)}
+.noel .in{position:relative}.swap{display:grid;text-align:center;padding:0 var(--g)}.swap>*{grid-area:1/1;transition:opacity .35s,transform .35s}.swap .hb,.swap.real .ha{opacity:0;transform:translateY(14px)}.swap.real .hb{opacity:1;transform:none}
+.noel .photo{aspect-ratio:1;max-width:600px;margin-top:30px;background:#0a1d4a}.noel .photo img,.noel .photo .top img{object-position:50% 50%}
+.flip{list-style:none;margin:26px auto 0;padding:0 var(--g);max-width:600px}.flip li{display:grid;border-top:1px solid #ffffff2e;font-size:18px;line-height:1.35}.flip span{grid-area:1/1;display:flex;gap:14px;align-items:center;min-height:62px;transition:opacity .3s,transform .3s}
+.flip span::before{content:"✕";flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;background:#ffffff26;color:#ffc4d0}.flip span+span::before{content:"✓";background:var(--gold);color:#2c1410}
+.flip span+span,.flip .ok2 span:first-child{opacity:0;transform:translateY(10px)}.flip .ok2 span+span{opacity:1;transform:none}.noel small{display:block;text-align:center;font-size:14px;padding:18px var(--g) 0;color:#f4dcc6}
+@media(min-width:860px){.noel .in{display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:0 70px;align-items:center;max-width:1080px}.noel .photo{grid-column:1;grid-row:1/4;border-radius:14px;margin:0}.swap{text-align:left;padding:0;align-self:end}.flip{padding:0;margin:26px 0 0}.noel small{text-align:left;padding:18px 0 0;align-self:start}}
+</style>
+<section class="noel" id="natal"><i class="glow"></i><div class="bk"><i style="left:25%;top:11%;width:38px;height:38px;opacity:0.7"></i><i style="left:1%;top:2%;width:58px;height:58px;opacity:0.35"></i><i style="left:47%;top:70%;width:57px;height:57px;opacity:0.5"></i><i style="left:45%;top:15%;width:51px;height:51px;opacity:0.35"></i><i style="left:58%;top:7%;width:70px;height:70px;opacity:0.5"></i><i style="left:62%;top:85%;width:33px;height:33px;opacity:0.7"></i><i style="left:29%;top:3%;width:50px;height:50px;opacity:0.7"></i><i style="left:44%;top:3%;width:47px;height:47px;opacity:0.35"></i><i style="left:84%;top:2%;width:63px;height:63px;opacity:0.35"></i></div><div class="bk"><i style="left:73%;top:2%;width:122px;height:122px;opacity:0.7"></i><i style="left:20%;top:97%;width:116px;height:116px;opacity:0.5"></i><i style="left:67%;top:97%;width:77px;height:77px;opacity:0.35"></i><i style="left:93%;top:73%;width:105px;height:105px;opacity:0.7"></i><i style="left:59%;top:16%;width:99px;height:99px;opacity:0.35"></i><i style="left:41%;top:16%;width:124px;height:124px;opacity:0.7"></i><i style="left:65%;top:7%;width:61px;height:61px;opacity:0.5"></i></div><div class="in">
+<h2 class="swap"><span class="ha">Bonito. Mas não parece real.</span><span class="hb">Agora já se sente o Natal.</span></h2>
+<div class="photo"><img src="natal-b.webp" loading="lazy" decoding="async" width="1024" height="1024" alt="Árvore de Natal com luz quente, velas acesas e fundo desfocado"><div class="top"><div><img src="natal-a.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="Cartaz de Natal azul, com brilhos e texto a mais"></div></div><i class="cut"></i><i class="shine"></i>
+<span class="tag a">Com cara de IA</span><span class="tag b">Sem cara de IA</span><span class="knob" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 7l-7 7 7 7M18 7l7 7-7 7"/></svg></span>
+<input class="sr" id="range2" type="range" min="0" max="100" value="50" aria-label="Comparar a imagem de Natal com e sem cara de IA"></div>
+<div><ul class="flip"><li><span>“Estta festividade”: erro na escrita</span><span>Poucas palavras, bem escritas</span></li><li><span>Brilhos por todo o lado</span><span>Luz quente, que vem das velas</span></li><li><span>Presentes colados no fundo</span><span>Fundo desfocado, com profundidade</span></li></ul><small>Arraste para comparar. Exemplo visual: o resultado varia de imagem para imagem.</small></div></div></section>
 
 <style>
 .how ol{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:14px}.how li{display:grid;grid-template-columns:minmax(0,46%) 1fr;gap:14px;align-items:center}.how li:nth-child(2) img{order:2}.how li:nth-child(2){grid-template-columns:1fr minmax(0,46%)}.how h3{font-size:31px;color:var(--rose);margin-bottom:8px}
@@ -173,25 +177,34 @@ if(LINK)$('#btn').href=LINK;
 else $('#btn').addEventListener('click',e=>{e.preventDefault();$('#msg').textContent='As vendas abrem em breve.'});
 
 // Foto que muda com o dedo
-const hero=$('#hero'),ph=$('#photo'),rg=$('#range'),[warm,top_,topin,cut,knob]=['#warm','#top','#topin','#cut','#knob'].map($),[ta,tb]=all('.tag');
-let touched=false,drag=false,v=50,busy=false,box;
-const A=6.84,T=Math.tan(A*Math.PI/180);
-const size=()=>{box=ph.getBoundingClientRect();draw()};
-const draw=()=>{busy=false;const c=box.width*(v*1.16-8)/100,h=box.height;
-  top_.style.transform=cut.style.transform=`translate3d(${c}px,0,0) skewX(-${A}deg)`;
-  topin.style.transform=`skewX(${A}deg) translate3d(${-c}px,0,0)`;
-  knob.style.transform=`translate3d(${c-T*h*.12}px,0,0)`;warm.style.opacity=1-v/100;
-  ta.style.opacity=v<30?0:1;tb.style.opacity=v>68?0:1};
-const set=n=>{v=Math.max(0,Math.min(100,n));if(!busy){busy=true;requestAnimationFrame(draw)}};
-const at=e=>set(((e.clientX-box.left)/box.width*100+9.6)/1.16);
-size();addEventListener('resize',size,{passive:true});
-ph.addEventListener('pointerdown',e=>{touched=drag=true;box=ph.getBoundingClientRect();ph.setPointerCapture(e.pointerId);at(e)});
-ph.addEventListener('pointermove',e=>{if(drag)at(e)},{passive:true});
-for(const n of['pointerup','pointercancel'])ph.addEventListener(n,()=>{drag=false;rg.value=v});
-rg.addEventListener('input',()=>{touched=true;set(+rg.value)});
-const intro=()=>{if(calm)return set(50);const t0=performance.now(),K=[[0,100],[500,100],[2100,14],[3000,50]];
-  const f=t=>{if(touched)return;const d=t-t0;let i=1;while(i<K.length-1&&d>K[i][0])i++;const[a,x]=K[i-1],[b,y]=K[i],k=Math.max(0,Math.min(1,(d-a)/(b-a)));set(x+(y-x)*(k<.5?2*k*k:1-2*(1-k)**2));if(d<3000)requestAnimationFrame(f)};set(100);requestAnimationFrame(f)};
-Promise.all([...ph.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))).then(()=>{if(!touched)intro()});
+const hero=$('#hero'),clamp=n=>Math.max(0,Math.min(1,n)),A=6.84,T=Math.tan(A*Math.PI/180);
+function slider(ph,paint,end){
+  const f=q=>ph.querySelector(q),top=f('.top'),inn=f('.top>div'),cut=f('.cut'),knob=f('.knob'),ta=f('.tag.a'),tb=f('.tag.b'),rg=f('.sr');
+  let v=100,touched=false,drag=false,busy=false,box,sl;
+  const draw=()=>{busy=false;const w=box.width,h=box.height,c=w*(v*(1+sl)/100-sl/2);
+    top.style.transform=cut.style.transform=`translate3d(${c}px,0,0) skewX(-${A}deg)`;
+    inn.style.transform=`skewX(${A}deg) translate3d(${-c}px,0,0)`;
+    knob.style.transform=`translate3d(${c-T*h*.12}px,0,0)`;
+    ta.style.opacity=v<30?0:1;tb.style.opacity=v>68?0:1;
+    if(v<8)ph.classList.add('lit');else if(v>40)ph.classList.remove('lit');paint(v)};
+  const size=()=>{box=ph.getBoundingClientRect();sl=T*box.height/box.width;draw()};
+  const set=n=>{v=Math.max(0,Math.min(100,n));if(!busy){busy=true;requestAnimationFrame(draw)}};
+  const at=e=>set(((e.clientX-box.left)/box.width+sl*.62)/(1+sl)*100);
+  size();addEventListener('resize',size,{passive:true});
+  ph.addEventListener('pointerdown',e=>{touched=drag=true;box=ph.getBoundingClientRect();ph.setPointerCapture(e.pointerId);at(e)});
+  ph.addEventListener('pointermove',e=>{if(drag)at(e)},{passive:true});
+  for(const n of['pointerup','pointercancel'])ph.addEventListener(n,()=>{drag=false;rg.value=v});
+  rg.addEventListener('input',()=>{touched=true;set(+rg.value)});
+  const intro=()=>{if(touched)return;if(calm)return set(end);const t0=performance.now(),K=[[0,100],[500,100],[2300,4],[3300,end]];
+    const go=t=>{if(touched)return;const d=t-t0;let i=1;while(i<K.length-1&&d>K[i][0])i++;const[a,x]=K[i-1],[b,y]=K[i],k=clamp((d-a)/(b-a));set(x+(y-x)*(k<.5?2*k*k:1-2*(1-k)**2));if(d<3300)requestAnimationFrame(go)};requestAnimationFrame(go)};
+  const see=new IntersectionObserver(e=>{if(e[0].isIntersecting){see.disconnect();Promise.all([...ph.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))).then(intro)}},{threshold:.5});see.observe(ph);
+}
+const warm=$('#warm');slider($('#photo'),v=>{warm.style.opacity=1-v/100},50);
+const glow=$('.glow'),bk=all('.bk'),sw=$('.swap'),li=[...all('.flip li')];
+slider($('#natal .photo'),v=>{const w=1-v/100;glow.style.opacity=w;
+  bk.forEach((b,i)=>{b.style.opacity=w;b.style.transform=`translate3d(${(v-50)*(i?1.5:.6)}px,0,0)`});
+  sw.classList.toggle('real',v<52);
+  li.forEach((e,i)=>e.classList.toggle('ok2',v<72-i*20))},24);
 
 // Demonstração
 const D=[['/real-overall-natural-light','“…acabamento natural, priorizando luz coerente…”','A luz do sol entra de lado e aquece a parede.',12,26],
@@ -205,11 +218,6 @@ const play=i=>{const d=D[i];all('.chips button').forEach((b,j)=>b.setAttribute('
   tm=setTimeout(()=>{old.className='veil go2';ring.style.left=d[3]+'%';ring.style.top=d[4]+'%';tm=setTimeout(()=>ring.classList.remove('off'),calm?0:1100)},calm?0:450)};
 all('.chips button').forEach((b,i)=>b.addEventListener('click',()=>play(i)));
 const once=new IntersectionObserver(e=>{if(e[0].isIntersecting){once.disconnect();play(0)}},{threshold:.55});once.observe($('.shot'));
-
-// Desafio: qual tem cara de IA?
-all('#duo button').forEach(b=>b.addEventListener('click',()=>{const ok=b.classList.contains('bad');
-  $('#duo').classList.add('done');$('#why').hidden=false;
-  $('#verdict').textContent=ok?'Bom olho! É a imagem A.':'Quase! É a imagem A.'}));
 
 // Categorias, cada uma com a sua luz
 $('#lights').innerHTML=[['Acabamento natural',4,'#fbe9c8,#e2b777'],['Foto de celular',5,'#e4ecef,#a9c0c9'],['Estúdio',5,'#ffffff,#cfc8c4'],['Comercial',5,'#ffd9a0,#f08a4b'],['Suave',5,'#fde4e4,#eeb0b8'],['Nitidez controlada',3,'#f4f6f2,#94b3ae'],['Tons quentes',4,'#ffd27a,#e4712f'],['Tons neutros',4,'#efe9e0,#b9aca0'],['Realista',5,'#f3d9b0,#b98955'],['Correção subtil',2,'#fff6ea,#ecd3bd'],['Textura e sombras',6,'#e8c9a4,#96694a'],['Premium',2,'#ffe9ad,#d59d35']].map(([n,c,g])=>`<li style="background:linear-gradient(150deg,${g})"><b>${c}</b>${n}</li>`).join('');
