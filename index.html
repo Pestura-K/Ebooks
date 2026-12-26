@@ -67,6 +67,20 @@ img{display:block;max-width:100%;height:auto}.in{max-width:1080px;margin:auto}.b
 <p>Muitas vezes, o que falta é um pedido claro. <b>É isso que está neste ebook.</b></p></div></section>
 
 <style>
+.eye .lead{margin-top:14px;font-size:18px}.duo{display:grid;gap:18px;margin-top:28px}.duo button{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:700 18px Figtree,system-ui,sans-serif;text-align:left;cursor:pointer}
+.pic{position:relative;display:block;border-radius:14px;overflow:hidden;border:4px solid transparent}.pic img{width:100%}.duo button>span:last-child{display:block;padding:10px 4px 0}
+.pin{position:absolute;width:32px;height:32px;margin:-16px;border-radius:50%;background:var(--gold);color:#2c1410;display:grid;place-items:center;font:700 16px Figtree,system-ui,sans-serif;border:2px solid #2c1410;opacity:0;transform:scale(.3);transition:opacity .3s,transform .3s}
+.done .pin{opacity:1;transform:none}.done .bad .pic{border-color:var(--rose)}.done .good .pic{border-color:#3f7a4a}
+.why{margin-top:26px}.why h3{font-size:30px}.why ol{margin:16px 0 0;padding:0;list-style:none;counter-reset:n}.why li{counter-increment:n;display:flex;gap:14px;padding:13px 0;border-top:1px solid #dcc19c;font-size:18px}.why li::before{content:counter(n);flex:none;width:28px;height:28px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-weight:700;font-size:15px}.why p{margin-top:16px;font-size:18px}.eye .fine{margin-top:18px}
+@media(min-width:860px){.duo{grid-template-columns:1fr 1fr;gap:28px}}
+</style>
+<section class="band cream eye" id="olho"><div class="in"><h2>E você, nota?</h2><p class="lead">Uma destas imagens tem mais cara de IA. Toque nela.</p>
+<div class="duo" id="duo"><button type="button" class="bad"><span class="pic"><img src="olho-a.webp" loading="lazy" decoding="async" width="960" height="624" alt="Cartaz de Natal azul, com muitos brilhos e muito texto"><i class="pin" style="left:35.5%;top:59%">1</i><i class="pin" style="left:94%;top:14%">2</i><i class="pin" style="left:17%;top:72%">3</i></span><span>Imagem A</span></button>
+<button type="button" class="good"><span class="pic"><img src="olho-b.webp" loading="lazy" decoding="async" width="960" height="624" alt="Cartaz de Natal com luz quente e fundo desfocado"></span><span>Imagem B</span></button></div>
+<div class="why" id="why" aria-live="polite" hidden><h3 id="verdict"></h3><ol><li>Erro na escrita: “estta festividade”.</li><li>Brilhos e dourado a mais, por todo o lado.</li><li>Árvore e presentes parecem colados no fundo.</li></ol><p>A imagem B respira: luz quente, fundo desfocado e pouco texto.</p></div>
+<p class="fine">Exemplo só para treinar o olhar. Os comandos deste ebook são para fotos de produtos, não para cartazes.</p></div></section>
+
+<style>
 .demo .in{display:grid;gap:16px}@media(max-width:859px){.demo .in>div:first-child{display:contents}.demo .chips{margin:6px 0 4px!important}.shot{order:1}.chat{order:2;margin-top:8px}.say{order:3;margin-top:4px}.demo .fine{order:4;margin:0}}.demo .lead{margin-top:14px;font-size:18px}.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.chips button{min-height:48px;border:2px solid var(--ink);border-radius:99px;background:none;color:var(--ink);font:700 16px Figtree,system-ui,sans-serif;cursor:pointer;padding:0 4px}.chips [aria-pressed=true]{background:var(--ink);color:var(--cream)}
 .chat{background:var(--ink);color:var(--cream);border-radius:20px 20px 20px 5px;padding:18px 20px;margin-top:14px;min-height:112px;font-size:17px}.chat b{display:block;color:var(--gold);margin-bottom:4px;font-size:15px;overflow-wrap:anywhere}
 .shot{position:relative;aspect-ratio:450/500;max-width:460px;width:100%;margin:auto;border-radius:16px;overflow:hidden;box-shadow:0 14px 22px -10px #4a240c88}.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}.shot .veil,.shot .veil div{position:absolute;inset:0}.shot .veil{overflow:hidden;transform:translateX(-101%)}.shot .veil div{transform:translateX(101%)}.shot .full,.shot .full div{transform:none}.shot .go2,.shot .go2 div{transition:transform 1.2s cubic-bezier(.6,0,.2,1)}
@@ -191,6 +205,11 @@ const play=i=>{const d=D[i];all('.chips button').forEach((b,j)=>b.setAttribute('
   tm=setTimeout(()=>{old.className='veil go2';ring.style.left=d[3]+'%';ring.style.top=d[4]+'%';tm=setTimeout(()=>ring.classList.remove('off'),calm?0:1100)},calm?0:450)};
 all('.chips button').forEach((b,i)=>b.addEventListener('click',()=>play(i)));
 const once=new IntersectionObserver(e=>{if(e[0].isIntersecting){once.disconnect();play(0)}},{threshold:.55});once.observe($('.shot'));
+
+// Desafio: qual tem cara de IA?
+all('#duo button').forEach(b=>b.addEventListener('click',()=>{const ok=b.classList.contains('bad');
+  $('#duo').classList.add('done');$('#why').hidden=false;
+  $('#verdict').textContent=ok?'Bom olho! É a imagem A.':'Quase! É a imagem A.'}));
 
 // Categorias, cada uma com a sua luz
 $('#lights').innerHTML=[['Acabamento natural',4,'#fbe9c8,#e2b777'],['Foto de celular',5,'#e4ecef,#a9c0c9'],['Estúdio',5,'#ffffff,#cfc8c4'],['Comercial',5,'#ffd9a0,#f08a4b'],['Suave',5,'#fde4e4,#eeb0b8'],['Nitidez controlada',3,'#f4f6f2,#94b3ae'],['Tons quentes',4,'#ffd27a,#e4712f'],['Tons neutros',4,'#efe9e0,#b9aca0'],['Realista',5,'#f3d9b0,#b98955'],['Correção subtil',2,'#fff6ea,#ecd3bd'],['Textura e sombras',6,'#e8c9a4,#96694a'],['Premium',2,'#ffe9ad,#d59d35']].map(([n,c,g])=>`<li style="background:linear-gradient(150deg,${g})"><b>${c}</b>${n}</li>`).join('');
