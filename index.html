@@ -145,7 +145,7 @@ img{display:block;max-width:100%;height:auto}.in{max-width:1080px;margin:auto}.b
 </style>
 <section class="band cream faq" id="perguntas"><div class="in"><h2>Antes de comprar</h2>
 <details><summary>Para quem é?</summary><p>Para quem vende online, tem uma loja ou um pequeno negócio, ou cria conteúdo. Não precisa de saber editar fotos.</p></details>
-<details><summary>Como pago e como recebo?</summary><p>O pagamento é feito na página da EscalePay. Depois da compra, siga as instruções de acesso indicadas lá.</p></details>
+<details><summary>Como pago e como recebo?</summary><p>Paga com M-Pesa, na página da EscalePay. Preencha o nome, o email e o número M-Pesa. Depois da compra, siga as instruções de acesso indicadas lá.</p></details>
 <details><summary>Preciso de uma conta no ChatGPT?</summary><p>Sim. O ebook traz os comandos. A edição é feita na sua conta do ChatGPT, com os limites do seu plano.</p></details>
 <details><summary>O resultado é garantido?</summary><p>Não. Varia conforme a foto e a versão do ChatGPT. Confira sempre a imagem antes de publicar.</p></details>
 <details><summary>Os comandos começados por “/” funcionam sozinhos?</summary><p>Não. São nomes para organizar o ebook. Copie sempre o texto completo do comando.</p></details>
@@ -160,13 +160,13 @@ footer{background:var(--night);color:#e9c9bd;font-size:14px;padding:26px var(--g
 #bar{position:fixed;inset:auto 0 0;padding:10px var(--g) calc(12px + env(safe-area-inset-bottom,0px));transform:translateY(120%);transition:transform .3s;z-index:5;visibility:hidden}#bar.on{transform:none;visibility:visible}#bar .btn{box-shadow:0 3px 8px #0006}@media(min-width:860px){#bar{display:none}}
 </style>
 <section class="band sand buy" id="comprar"><div class="leaf"></div><div class="in"><img src="capa.webp" loading="lazy" decoding="async" width="760" height="1140" alt=""><h2>A sua próxima foto merece esta luz.</h2><p>50 comandos em PDF, 19 páginas, em português.</p><div class="price" hidden></div>
-<a class="btn" id="btn" href="#comprar">Comprar agora</a><p id="msg" role="status"></p><p class="pay">Pagamento feito na EscalePay.</p></div></section>
+<a class="btn" id="btn" href="https://checkout.escalepay.com/4421822">Comprar agora</a><p id="msg" role="status"></p><p class="pay">Paga com M-Pesa, na página da EscalePay.</p></div></section>
 <footer><img src="simbolo.webp" loading="lazy" width="240" height="189" alt="" style="width:54px;margin:0 auto 12px"><p style="font-size:16px;font-weight:700;color:var(--gold);margin-bottom:10px">Site criado pela Pesturart</p><p>© 2026 Pesturart. Todos os direitos reservados.</p><p style="margin-top:8px">Este ebook é independente e não tem ligação à OpenAI, dona do ChatGPT.</p></footer>
 <div id="bar"><a class="btn go" href="#comprar">Quero os 50 comandos</a></div>
 
 <script>{
 // Mudar aqui: link de pagamento da EscalePay e preço
-const LINK='', PRECO='', PRECO_ANTIGO='';
+const LINK='https://checkout.escalepay.com/4421822', PRECO='197 MT', PRECO_ANTIGO='';
 const $=q=>document.querySelector(q), all=q=>document.querySelectorAll(q);
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(PRECO){
